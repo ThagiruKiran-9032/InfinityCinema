@@ -1,0 +1,242 @@
+/* TICKET RECEIPT VIEW */
+
+.ticket-container {
+  max-width: 650px;
+  margin: var(--spacing-xl) auto var(--spacing-xxl) auto;
+  padding: var(--spacing-lg);
+}
+
+.success-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.15);
+  border: 2px solid var(--accent-success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-success);
+  margin-bottom: var(--spacing-sm);
+  animation: scalePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scalePop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* physical tickets aesthetics */
+.ticket-paper {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Perforation dots */
+.ticket-perforation {
+  position: relative;
+  height: 20px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-sm);
+}
+
+.ticket-perforation::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+}
+
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+}
+
+.perforation-line {
+  flex: 1;
+  border-bottom: 2px dashed rgba(15, 23, 42, 0.15);
+  margin: 0 var(--spacing-md);
+}
+
+/* Ticket Top section details */
+.ticket-top {
+  padding: var(--spacing-xl);
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: var(--spacing-lg);
+}
+
+.ticket-poster {
+  height: 140px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ticket-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket-movie-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: var(--spacing-xs);
+}
+
+.ticket-movie-meta {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+/* Ticket Bottom section details */
+.ticket-bottom {
+  padding: var(--spacing-xl);
+  background: #f8fafc;
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: var(--spacing-lg);
+}
+
+.ticket-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.ticket-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.ticket-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.ticket-value.highlight {
+  color: var(--accent-primary);
+}
+
+/* QR Code Grid simulated design */
+.qr-code-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px dashed rgba(15, 23, 42, 0.1);
+  padding-left: var(--spacing-lg);
+}
+
+.qr-code {
+  width: 90px;
+  height: 90px;
+  background: var(--bg-primary);
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.qr-pixel {
+  background: white;
+}
+
+.qr-pixel.black {
+  background: #0f172a;
+}
+
+.ticket-actions-row {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+/* Printing styling */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .navbar, .footer, .ticket-actions-row, .success-badge, #toast-container {
+    display: none !important;
+  }
+  #app-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  .ticket-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .ticket-paper {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+  .ticket-perforation::before, .ticket-perforation::after {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .ticket-top {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .ticket-poster {
+    max-width: 100px;
+    margin: 0 auto;
+  }
+  .ticket-bottom {
+    grid-template-columns: 1fr;
+  }
+  .qr-code-wrapper {
+    border-left: none;
+    border-top: 1px dashed rgba(15, 23, 42, 0.1);
+    padding-left: 0;
+    padding-top: var(--spacing-md);
+  }
+  .ticket-actions-row {
+    flex-direction: column;
+  }
+}

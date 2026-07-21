@@ -1,0 +1,33 @@
+<div class="container ticket-container">
+  <!-- Booking Confirmed Pop Banner -->
+  <div class="ticket-success-banner text-center">
+    <div style="background: rgba(16, 185, 129, 0.15); border: 2px solid var(--accent-success); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-sm) auto; color: var(--accent-success);">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h1 class="text-gradient" style="font-size: 2.2rem; font-weight: 800; margin-bottom: var(--spacing-xs);">Booking Confirmed!</h1>
+    <p style="color: var(--text-secondary);">Your seats are secured. Show the QR code below at the theater entry gate.</p>
+  </div>
+
+  <!-- Cinema Physical Ticket Paper Slot -->
+  <div id="ticket-paper-slot"></div>
+
+  <!-- Print Actions Button Row -->
+  <div class="ticket-actions-row">
+    <button id="print-ticket-btn" class="btn btn-primary btn-lg" style="flex: 1;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print Ticket
+    </button>
+    <a href="#/bookings" class="btn btn-secondary btn-lg" style="flex: 1;">
+      Booking History
+    </a>
+    <a href="#/" class="btn btn-secondary btn-lg" style="flex: 1;">
+      Book Another
+    </a>
+  </div>
+</div>

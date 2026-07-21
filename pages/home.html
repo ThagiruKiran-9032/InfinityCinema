@@ -1,0 +1,56 @@
+<div class="container">
+  <!-- Hero Slideshow Carousel Slot -->
+  <div id="hero-carousel-container"></div>
+
+  <!-- Current Blockbusters snap slider Slot -->
+  <div id="current-blockbusters-container"></div>
+
+  <!-- Search & Filtering Section -->
+  <div class="filter-bar glass-panel" style="margin-top: var(--spacing-xl);">
+    <div class="search-sort-row">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search movies by name...">
+      </div>
+      
+      <div class="select-filters">
+        <!-- Language Filter Dropdown -->
+        <select id="lang-filter" class="filter-dropdown">
+          <option value="All">All Languages</option>
+        </select>
+
+        <!-- Sorting Dropdown -->
+        <select id="sort-select" class="filter-dropdown">
+          <option value="rating">Sort by Rating</option>
+          <option value="duration">Sort by Duration</option>
+          <option value="alphabetical">Sort Alphabetically</option>
+        </select>
+        
+        <!-- Favorites Filter Toggle -->
+        <button id="fav-toggle-btn" class="btn btn-secondary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="fav-filter-text">Favorites Only</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Genre Filters Row -->
+    <div class="genre-row" id="genre-container">
+      <!-- Genre pills will be injected dynamically -->
+    </div>
+  </div>
+
+  <!-- Active Releases Grid -->
+  <h2 style="font-size: 1.65rem; font-weight: 800; margin: var(--spacing-xl) 0 var(--spacing-md) 0;">Now Showing</h2>
+  <div id="movie-grid" class="movie-grid">
+    <!-- Grid card items injected dynamically -->
+  </div>
+
+  <!-- Upcoming Releases Section Slot -->
+  <div id="upcoming-releases-container"></div>
+</div>

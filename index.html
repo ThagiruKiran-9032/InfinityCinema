@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Cinema - Premium Ticket Booking System</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  
+  <!-- View specific styles (loaded upfront for smooth client-side routing) -->
+  <link rel="stylesheet" href="./css/views/home.css">
+  <link rel="stylesheet" href="./css/views/movie-details.css">
+  <link rel="stylesheet" href="./css/views/seat-selection.css">
+  <link rel="stylesheet" href="./css/views/booking-summary.css">
+  <link rel="stylesheet" href="./css/views/payment.css">
+  <link rel="stylesheet" href="./css/views/ticket.css">
+  <link rel="stylesheet" href="./css/views/bookings.css">
+  <link rel="stylesheet" href="./css/views/dashboard.css">
+</head>
+<body>
+  <!-- Cinematic Ambient Background -->
+  <div id="cinematic-bg" class="cinematic-bg"></div>
+  <div class="cinematic-bg-overlay"></div>
+
+  <!-- Header Navigation Injected Dynamically -->
+  <header id="header-container"></header>
+
+  <!-- SPA Router Page Injection Point -->
+  <main id="app-container"></main>
+
+  <!-- Footer Injected Dynamically -->
+  <footer id="footer-container"></footer>
+
+  <!-- Application Bootstrap -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

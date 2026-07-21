@@ -1,0 +1,46 @@
+<div class="details-backdrop" id="details-backdrop"></div>
+
+<div class="container">
+  <!-- Details Wrapper Section -->
+  <div class="details-wrapper">
+    <!-- Poster image and fallback element wrapper -->
+    <div class="details-poster-container" id="details-poster-container"></div>
+    
+    <div class="details-info">
+      <!-- Title -->
+      <h1 class="details-title" id="details-title"></h1>
+      
+      <!-- Metadata (ratings, duration, language, release date) -->
+      <div class="movie-card-meta" id="details-meta" style="margin-bottom: var(--spacing-sm);"></div>
+      
+      <!-- Genre Tags -->
+      <div class="movie-card-tags" id="details-genres" style="margin-bottom: var(--spacing-md);"></div>
+
+      <!-- Overview Synopsis -->
+      <p class="details-synopsis" id="details-synopsis"></p>
+      
+      <!-- Crew & Favorites Row -->
+      <div class="crew-grid">
+        <div class="crew-item">
+          <div class="crew-role">Director</div>
+          <div class="crew-name" id="details-director"></div>
+        </div>
+        <div class="crew-item" style="grid-column: span 2;">
+          <div class="crew-role">Cast</div>
+          <div class="crew-name" id="details-cast" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+        </div>
+        <div>
+          <button id="detail-fav-btn" class="btn btn-secondary" style="width: 100%; height: 100%; padding: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span style="margin-left: 5px; font-size: 0.9rem;">Favorite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theater and Showtime Booking Selector Slot -->
+  <div id="booking-interface-container"></div>
+</div>

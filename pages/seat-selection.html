@@ -1,0 +1,70 @@
+<div class="container" style="padding-top: var(--spacing-lg);">
+  <!-- Seating Header Details -->
+  <div class="text-center" style="margin-bottom: var(--spacing-xl);">
+    <h1 class="text-gradient" style="font-size: 2.2rem; font-weight: 800;">Choose Your Seats</h1>
+    <p id="seating-subtitle" style="color: var(--text-secondary); margin-top: 4px;">
+      <!-- Populated dynamically: Title, Theater, Screen, Date, Time -->
+    </p>
+  </div>
+
+  <div class="glass-panel seat-container">
+    <!-- Screen Perspective Graphic -->
+    <div class="screen-wrapper">
+      <div class="screen"></div>
+      <div class="screen-text">Screen This Way</div>
+    </div>
+
+    <!-- Seats Map Grid container -->
+    <div class="seating-grid" id="seats-grid-container">
+      <!-- Row elements and seat cards will be generated dynamically -->
+    </div>
+
+    <!-- Seating Legend -->
+    <div class="legend-container glass-panel">
+      <div class="legend-item">
+        <div class="legend-color standard"></div>
+        <span id="legend-standard-label">Standard</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color vip"></div>
+        <span id="legend-vip-label">VIP</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color couple"></div>
+        <span id="legend-couple-label">Couple</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color selected"></div>
+        <span>Selected</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color reserved"></div>
+        <span>Reserved</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Bottom Checkout pricing summary bar -->
+<div class="pricing-checkout-bar glass-panel">
+  <div class="container checkout-bar-container">
+    <div class="checkout-bar-details">
+      <div class="checkout-movie-title" id="checkout-movie-title">Movie Title</div>
+      <div class="checkout-show-info" id="checkout-show-info">Theater &bull; Screen &bull; Date &bull; Time</div>
+    </div>
+    
+    <div class="checkout-price-summary">
+      <div class="checkout-seats-count">
+        <div class="checkout-seats-label">Selected Seats</div>
+        <div class="checkout-seats-value" id="selected-seats-label">None</div>
+      </div>
+      <div class="checkout-total-price">
+        <div class="checkout-total-label">Total Amount</div>
+        <div class="checkout-total-value" id="checkout-total-val">₹0</div>
+      </div>
+      <button id="checkout-proceed-btn" class="btn btn-primary btn-lg">
+        Book Tickets
+      </button>
+    </div>
+  </div>
+</div>

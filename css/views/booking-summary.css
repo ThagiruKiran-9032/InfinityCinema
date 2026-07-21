@@ -1,0 +1,135 @@
+/* BOOKING SUMMARY VIEW */
+
+.summary-container {
+  max-width: 800px;
+  margin: var(--spacing-xl) auto var(--spacing-xxl) auto;
+  padding: var(--spacing-lg);
+}
+
+.summary-card {
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-xl);
+}
+
+.summary-header {
+  display: flex;
+  gap: var(--spacing-xl);
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.summary-poster {
+  width: 110px;
+  height: 165px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.summary-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.summary-movie-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.summary-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: var(--spacing-xs);
+  background: linear-gradient(135deg, #ffffff 50%, var(--text-secondary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.summary-genre {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.summary-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: var(--spacing-lg);
+}
+
+.summary-detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-detail-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.summary-detail-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Pricing Bill Breakdown */
+.bill-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.bill-row.total-row {
+  border-top: 1px dashed var(--glass-border);
+  padding-top: var(--spacing-md);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bill-row.total-row .total-value {
+  color: var(--accent-primary);
+}
+
+/* Navigation rows */
+.summary-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 580px) {
+  .summary-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .summary-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}

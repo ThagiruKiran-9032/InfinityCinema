@@ -1,0 +1,36 @@
+<div class="container bookings-container">
+  <!-- Header -->
+  <div class="bookings-header">
+    <h1 class="text-gradient" style="font-size: 2.5rem; font-weight: 800;">My Booking History</h1>
+    <p style="color: var(--text-secondary); margin-top: 4px;">Search, sort, view tickets, or manage bookings.</p>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="history-filter-bar glass-panel">
+    <div class="search-box" style="flex: 2; min-width: 250px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="history-search" class="search-input" placeholder="Search by movie name...">
+    </div>
+
+    <!-- Status Dropdown filter -->
+    <select id="history-status" class="filter-dropdown" style="flex: 1; min-width: 150px;">
+      <option value="All">All Bookings</option>
+      <option value="Confirmed">Confirmed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <!-- Sort Dropdown -->
+    <select id="history-sort" class="filter-dropdown" style="flex: 1; min-width: 150px;">
+      <option value="desc">Newest Booking First</option>
+      <option value="asc">Oldest Booking First</option>
+    </select>
+  </div>
+
+  <!-- Booking items list wrapper -->
+  <div id="bookings-list-container" class="bookings-list">
+    <!-- List items injected dynamically -->
+  </div>
+</div>
