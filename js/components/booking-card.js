@@ -1,25 +1,15 @@
 import { formatDate, formatCurrency } from '../utils.js';
 import { state } from '../state.js';
 
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-/**
- * Generates mock pixel grid HTML to simulate a QR barcode for ticket verification.
- * @param {string} bookingId - The booking reference ID
- * @returns {string} QR code pixel grid HTML tags
- */
+// Generates QR barcode grid deterministically for ticket verification
 export function renderQrPixels(bookingId) {
   let pixelGridHtml = '';
-  let seedValue = state.hashCode(bookingId);
+  const seedValue = state.hashCode(bookingId);
 
-  // Generate a 14x14 grid of black/white pixels deterministically
   for (let rowIndex = 0; rowIndex < 14; rowIndex++) {
     for (let colIndex = 0; colIndex < 14; colIndex++) {
       const fillProbability = state.seededRandom(seedValue + rowIndex * 14 + colIndex);
-      const isPixelBlack = fillProbability < 0.45;
-      const pixelColor = isPixelBlack ? '#000000' : 'transparent';
+      const pixelColor = fillProbability < 0.45 ? '#000000' : 'transparent';
       pixelGridHtml += `<div style="width: 6px; height: 6px; background-color: ${pixelColor};"></div>`;
     }
   }
@@ -27,22 +17,12 @@ export function renderQrPixels(bookingId) {
   return pixelGridHtml;
 }
 
-// ============================================================================
-// Render Functions
-// ============================================================================
-
-/**
- * Generates the HTML layout for a booking log item in the history list.
- * @param {object} booking - Booking data payload
- * @returns {string} Booking item card HTML string
- */
+// Render booking history card item
 export function renderHistoryCard(booking) {
   const isConfirmed = booking.status === 'Confirmed';
   const formattedBookingDate = formatDate(booking.bookingDate, { hour: '2-digit', minute: '2-digit' });
   const sortedSeatsStr = [...booking.seats].sort().join(', ');
   const formattedTotalAmount = formatCurrency(booking.totalAmount);
-  
-  // Format dynamic dates (split "Day, Date Month" into simpler display string)
   const cleanDateLabel = booking.fullDate.split(',').slice(0, 2).join(',');
 
   return `
@@ -83,9 +63,6 @@ export function renderHistoryCard(booking) {
               <a href="#/ticket/${booking.id}" class="btn btn-secondary btn-sm" style="padding: 6px 12px; font-size: 0.85rem;" title="View and Print Ticket">
                 View Ticket
               </a>
-              <button class="btn btn-danger btn-sm cancel-booking-btn" data-id="${booking.id}" style="padding: 6px 12px; font-size: 0.85rem;">
-                Cancel
-              </button>
             `
             : `
               <button class="btn btn-secondary btn-sm delete-booking-btn" data-id="${booking.id}" style="padding: 6px 12px; font-size: 0.85rem; color: var(--accent-danger);" title="Remove Booking Record">
@@ -99,11 +76,7 @@ export function renderHistoryCard(booking) {
   `;
 }
 
-/**
- * Generates the HTML layout for the physical cinema ticket card.
- * @param {object} booking - Booking data payload
- * @returns {string} Perforated ticket card HTML string
- */
+// Render physical cinema ticket card
 export function renderPhysicalTicket(booking) {
   const cleanDateLabel = booking.fullDate.split(',').slice(0, 2).join(',');
   const sortedSeatsStr = [...booking.seats].sort().join(', ');
@@ -113,15 +86,12 @@ export function renderPhysicalTicket(booking) {
 
   return `
     <div class="ticket-paper">
-      <!-- Top Ticket Segment -->
       <div class="ticket-top">
         <div class="ticket-poster">
           <img src="${booking.movie.poster || 'assets/images/poster_interstellar.png'}" alt="${booking.movie.title} Poster" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="poster-fallback hidden flex-col align-center justify-center text-center" style="width:100%; height:100%; background:linear-gradient(135deg, var(--bg-tertiary), var(--bg-primary));">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2">
               <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
-              <line x1="7" y1="2" x2="7" y2="22"></line>
-              <line x1="17" y1="2" x2="17" y2="22"></line>
             </svg>
           </div>
         </div>
@@ -135,12 +105,10 @@ export function renderPhysicalTicket(booking) {
         </div>
       </div>
 
-      <!-- Perforation Divider -->
       <div class="ticket-perforation">
         <div class="perforation-line"></div>
       </div>
 
-      <!-- Bottom Ticket Segment -->
       <div class="ticket-bottom">
         <div class="ticket-fields">
           <div class="ticket-field">
@@ -173,7 +141,6 @@ export function renderPhysicalTicket(booking) {
           </div>
         </div>
 
-        <!-- Simulated QR verification block -->
         <div class="qr-code-wrapper">
           <div class="qr-code">
             ${qrCodePixelsHtml}

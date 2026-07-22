@@ -1,0 +1,19 @@
+{
+  "name": "infinity-cinema",
+  "version": "1.0.0",
+  "description": "Infinity Cinema - Premium Movie Ticket Booking Application",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "npx -y serve -l 8080",
+    "dev": "npx -y serve -l 8080",
+    "server": "python -m http.server 8080"
+  },
+  "keywords": [
+    "movie-booking",
+    "tmdb-api",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "ISC"
+}

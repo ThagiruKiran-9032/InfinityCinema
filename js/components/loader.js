@@ -1,16 +1,6 @@
-// ============================================================================
-// Global Variables
-// ============================================================================
 let loaderOverlayElement = null;
 
-// ============================================================================
-// Render & Controller Functions
-// ============================================================================
-
-/**
- * Creates and shows the animated full-screen loading spinner.
- * Called before fetching slow network operations or API tasks.
- */
+// Displays full-screen loading spinner
 export function showLoader() {
   const existingOverlay = document.getElementById('spinner-overlay');
   
@@ -20,7 +10,6 @@ export function showLoader() {
     return;
   }
 
-  // Create loading wrapper markup dynamically
   loaderOverlayElement = document.createElement('div');
   loaderOverlayElement.id = 'spinner-overlay';
   loaderOverlayElement.className = 'spinner-overlay';
@@ -34,10 +23,7 @@ export function showLoader() {
   document.body.appendChild(loaderOverlayElement);
 }
 
-/**
- * Hides and closes the loading spinner overlay from view.
- * Called once operations complete.
- */
+// Hides loading spinner overlay
 export function hideLoader() {
   if (loaderOverlayElement) {
     loaderOverlayElement.classList.add('hidden');

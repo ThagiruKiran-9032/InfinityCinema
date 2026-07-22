@@ -1,18 +1,7 @@
-// ============================================================================
-// Render & Controller Functions
-// ============================================================================
-
-/**
- * Creates and displays a modal dialog overlay on the screen.
- * @param {string} modalId - Unique DOM identifier for the modal
- * @param {string} innerContentHtml - Inside HTML structure of the modal card
- * @param {Function} onConfirmCallback - Runs when confirming action
- * @param {Function} onCancelCallback - Runs when cancelling or closing modal
- */
+// Displays a centered modal dialog overlay on the screen
 export function showModal(modalId, innerContentHtml, onConfirmCallback = null, onCancelCallback = null) {
   let modalElement = document.getElementById(modalId);
   
-  // Create modal element if it doesn't already exist in body
   if (!modalElement) {
     modalElement = document.createElement('div');
     modalElement.id = modalId;
@@ -20,15 +9,12 @@ export function showModal(modalId, innerContentHtml, onConfirmCallback = null, o
     document.body.appendChild(modalElement);
   }
 
-  // Inject modal markup
   modalElement.innerHTML = innerContentHtml;
   modalElement.classList.add('active');
 
-  // Query buttons
   const confirmButton = modalElement.querySelector('.confirm-modal-btn');
   const cancelButton = modalElement.querySelector('.close-modal-btn');
 
-  // Attach confirmation trigger
   if (confirmButton && onConfirmCallback) {
     confirmButton.addEventListener('click', () => {
       onConfirmCallback();
@@ -36,11 +22,8 @@ export function showModal(modalId, innerContentHtml, onConfirmCallback = null, o
     });
   }
 
-  // Attach cancellation triggers
   const triggerClose = () => {
-    if (onCancelCallback) {
-      onCancelCallback();
-    }
+    if (onCancelCallback) onCancelCallback();
     closeModal(modalElement);
   };
 
@@ -49,11 +32,7 @@ export function showModal(modalId, innerContentHtml, onConfirmCallback = null, o
   }
 }
 
-/**
- * Generates HTML content specifically for the Booking Cancellation dialogue.
- * @param {string} bookingId - The booking reference code
- * @returns {string} Modal inner HTML content
- */
+// Generates HTML content for ticket cancellation confirmation
 export function renderCancelModalContent(bookingId) {
   return `
     <div class="modal-card glass-panel">
@@ -63,27 +42,15 @@ export function renderCancelModalContent(bookingId) {
       </p>
       <div style="display: flex; gap: var(--spacing-md); justify-content: flex-end;">
         <button class="btn btn-secondary close-modal-btn" style="padding: 8px 16px;">Keep Booking</button>
-        <button class="btn btn-danger confirm-modal-btn confirm-modal-btn" style="padding: 8px 16px;">Confirm Cancel</button>
+        <button class="btn btn-danger confirm-modal-btn" style="padding: 8px 16px;">Confirm Cancel</button>
       </div>
     </div>
   `;
 }
 
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-/**
- * Closes and hides the modal dialog, removing it from active DOM layout.
- * @param {HTMLElement} modalElement - The modal backdrop element to hide
- */
 function closeModal(modalElement) {
-  if (!modalElement) {
-    return;
-  }
+  if (!modalElement) return;
   modalElement.classList.remove('active');
-  
-  // Safely delay removal to allow css transitions
   setTimeout(() => {
     modalElement.remove();
   }, 200);

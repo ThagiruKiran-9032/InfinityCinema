@@ -1,14 +1,8 @@
-// ============================================================================
-// Imports
-// ============================================================================
 import { state } from '../state.js';
 import { formatDate, formatCurrency, getShowtimeDates, updateAmbientBackground } from '../utils.js';
 import { toast } from '../components/toast.js';
 import { renderTheaterCard } from '../components/theater-card.js';
 
-// ============================================================================
-// Global Variables
-// ============================================================================
 let activeMovie = null;
 let showtimeDates = [];
 let selectedShowtimeDate = null;
@@ -16,9 +10,6 @@ let selectedTheater = null;
 let selectedShowtime = null;
 let selectedScreen = null;
 
-// ============================================================================
-// Page Controller Object
-// ============================================================================
 export const movieDetailsView = {
   templateUrl: 'pages/movie-details.html',
 
@@ -467,14 +458,6 @@ function handleProceedCheckoutClick() {
   window.location.hash = `#/booking-seats`;
 }
 
-// ============================================================================
-// API Functions
-// ============================================================================
-
-/**
- * Fetches dynamic crew metadata from TMDB if not already loaded.
- * @param {number} movieId - The TMDB movie identifier
- */
 async function fetchLiveCreditsOnDemand(movieId) {
   // Only query TMDB API if it's a real TMDB movie (usually ID > 100)
   if (movieId <= 100) {

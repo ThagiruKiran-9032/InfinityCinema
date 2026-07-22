@@ -1,24 +1,11 @@
-// ============================================================================
-// Imports
-// ============================================================================
 import { state } from '../state.js';
 import { formatCurrency, updateAmbientBackground } from '../utils.js';
 import { toast } from '../components/toast.js';
 import { renderSeatElement } from '../components/seat.js';
 
-// ============================================================================
-// Constants
-// ============================================================================
 const SEAT_ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
-
-// ============================================================================
-// Global Variables
-// ============================================================================
 let selectedSeatsList = [];
 
-// ============================================================================
-// Page Controller Object
-// ============================================================================
 export const seatSelectionView = {
   templateUrl: 'pages/seat-selection.html',
 
@@ -147,6 +134,7 @@ function renderSeatMapGrid(bookingContext) {
 
   gridContainer.innerHTML = gridHtml;
 }
+
 
 /**
  * Updates pricing sums and selected seat label values in the sticky footer checkout.

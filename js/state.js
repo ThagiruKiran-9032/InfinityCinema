@@ -29,17 +29,6 @@ const SEAT_PRICING = {
 const TMDB_API_KEY = '13800f9e04380cde7811a4d04dfbc29c';
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
-// Timezone-safe date parser for ISO 'YYYY-MM-DD' dates
-function parseDateString(dateStr) {
-  if (!dateStr) return new Date(0);
-  const parts = dateStr.split('-');
-  if (parts.length !== 3) return new Date(0);
-  const year = parseInt(parts[0], 10);
-  const month = parseInt(parts[1], 10);
-  const day = parseInt(parts[2], 10);
-  return new Date(year, month - 1, day);
-}
-
 // TMDB Genre ID mapper
 const GENRES_MAP = {
   28: "Action",
@@ -112,7 +101,7 @@ class StateManager {
     if (this.nowPlayingMovies.length > 0) return this.movies;
 
     const todayStr = '2026-07-21';
-    const today = parseDateString(todayStr);
+    const today = new Date(todayStr);
     
     try {
       // Define exact endpoints according to region and country constraints
@@ -128,73 +117,40 @@ class StateManager {
         console.log(`- Requesting [${name}] endpoint: ${url}`);
       });
 
-      // 1. Fetch Now Playing
-      let resNow = null;
-      try {
-        const response = await fetch(endpoints.nowPlaying);
-        if (response.ok) {
-          resNow = await response.json();
-        }
-      } catch (e) {
-        console.warn("Failed to fetch now playing movies from TMDB:", e);
-      }
+      const results = await Promise.allSettled(
+        Object.values(endpoints).map(url => fetch(url).then(r => {
+          if (!r.ok) throw new Error(`HTTP error ${r.status}`);
+          return r.json();
+        }))
+      );
 
-      // 2. Fetch Upcoming
-      let resUpcoming = null;
-      try {
-        const response = await fetch(endpoints.upcoming);
-        if (response.ok) {
-          resUpcoming = await response.json();
-        }
-      } catch (e) {
-        console.warn("Failed to fetch upcoming movies from TMDB:", e);
-      }
+      const resNow = results[0].status === 'fulfilled' ? results[0].value : null;
+      const resUpcoming = results[1].status === 'fulfilled' ? results[1].value : null;
+      const resPopular = results[2].status === 'fulfilled' ? results[2].value : null;
 
-      // 3. Fetch Popular
-      let resPopular = null;
-      try {
-        const response = await fetch(endpoints.popular);
-        if (response.ok) {
-          resPopular = await response.json();
-        }
-      } catch (e) {
-        console.warn("Failed to fetch popular movies from TMDB:", e);
-      }
-
-      // 1. Validate and map Now Playing (release date must not be in the future)
+      // 1. Map Now Playing movies directly from TMDB endpoint
       this.nowPlayingMovies = [];
-      console.log('--- Validating Now Playing Movie Responses ---');
-      if (resNow && resNow.results) {
+      if (resNow && resNow.results && resNow.results.length > 0) {
         resNow.results.forEach(item => {
-          const relDate = item.release_date || '';
-          const passed = relDate && (parseDateString(relDate) <= today);
-          console.log(`Movie: "${item.title}" | Release Date: ${relDate} | Validation: ${passed ? 'PASSED' : 'FAILED (Future release)'}`);
-          if (passed) {
-            this.nowPlayingMovies.push(this.mapTmdbMovie(item, 'Released'));
-          }
+          this.nowPlayingMovies.push(this.mapTmdbMovie(item, 'Released'));
         });
       }
 
-      // 2. Validate and map Upcoming (release date must be after today's date)
+      // 2. Map Upcoming movies directly from TMDB endpoint
       this.upcomingMovies = [];
-      console.log('--- Validating Upcoming Movie Responses ---');
-      if (resUpcoming && resUpcoming.results) {
+      if (resUpcoming && resUpcoming.results && resUpcoming.results.length > 0) {
+        const nowPlayingIds = new Set(this.nowPlayingMovies.map(m => m.id));
         resUpcoming.results.forEach(item => {
-          const relDate = item.release_date || '';
-          const passed = relDate && (parseDateString(relDate) > today);
-          console.log(`Movie: "${item.title}" | Release Date: ${relDate} | Validation: ${passed ? 'PASSED' : 'FAILED (Already released)'}`);
-          if (passed) {
+          if (!nowPlayingIds.has(item.id)) {
             this.upcomingMovies.push(this.mapTmdbMovie(item, 'Upcoming'));
           }
         });
       }
 
-      // 3. Process Popular movies (display exactly as returned)
+      // 3. Map Popular movies directly from TMDB endpoint
       this.popularMovies = [];
-      console.log('--- Processing Popular Movie Responses ---');
-      if (resPopular && resPopular.results) {
+      if (resPopular && resPopular.results && resPopular.results.length > 0) {
         resPopular.results.forEach(item => {
-          console.log(`Movie: "${item.title}" | Release Date: ${item.release_date || 'N/A'} | Validation: PASSED (Exact Display)`);
           this.popularMovies.push(this.mapTmdbMovie(item, 'Released'));
         });
       }
@@ -508,13 +464,20 @@ class StateManager {
     
     if (!this.reservedSeatsMap[key]) {
       const seeded = [];
-      const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
-      rows.forEach(row => {
+      const standardRows = ['A', 'B', 'C', 'D', 'E', 'F'];
+      standardRows.forEach(row => {
         for (let col = 1; col <= 8; col++) {
           const seatId = `${row}${col}`;
           if (Math.random() < 0.22) {
             seeded.push(seatId);
           }
+        }
+      });
+      // Couple seats configuration for row G
+      const coupleSeatsConfig = ['G1-G2', 'G3-G4', 'G5-G6', 'G7-G8'];
+      coupleSeatsConfig.forEach(seatId => {
+        if (Math.random() < 0.22) {
+          seeded.push(seatId);
         }
       });
       this.reservedSeatsMap[key] = seeded;
@@ -527,6 +490,9 @@ class StateManager {
   confirmBooking(paymentDetails) {
     const { movie, theater, date, time, screen, selectedSeats, totalAmount } = this.currentBooking;
     
+    const dateStr = typeof date === 'object' ? (date.dateStr || '2026-07-21') : (date || '2026-07-21');
+    const fullDateStr = typeof date === 'object' ? (date.fullDateStr || date.dateStr || '2026-07-21') : (date || '2026-07-21');
+
     const newBooking = {
       id: `BK-${Date.now().toString().slice(-6)}-${Math.floor(Math.random()*100)}`,
       bookingDate: new Date().toISOString(),
@@ -540,18 +506,18 @@ class StateManager {
         id: theater.id,
         name: theater.name
       },
-      date: date.dateStr,
-      fullDate: date.fullDateStr,
+      date: dateStr,
+      fullDate: fullDateStr,
       time,
       screen: screen || 'Screen 1',
       seats: selectedSeats.map(s => s.id),
       seatDetails: selectedSeats,
       totalAmount,
-      paymentMethod: paymentDetails.method,
+      paymentMethod: paymentDetails ? paymentDetails.method : 'CARD',
       status: 'Confirmed'
     };
 
-    const key = this.getShowtimeKey(movie.id, theater.id, date.dateStr, time);
+    const key = this.getShowtimeKey(movie.id, theater.id, dateStr, time);
     if (!this.reservedSeatsMap[key]) {
       this.reservedSeatsMap[key] = [];
     }

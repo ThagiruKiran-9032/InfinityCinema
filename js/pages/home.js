@@ -1,28 +1,16 @@
-// ============================================================================
-// Imports
-// ============================================================================
 import { state } from '../state.js';
 import { debounce, updateAmbientBackground } from '../utils.js';
 import { renderNowShowingCard, renderUpcomingCard, renderSliderCard } from '../components/movie-card.js';
 
-// ============================================================================
-// Constants
-// ============================================================================
 const GENRES_LIST = [
   'All', 'Sci-Fi', 'Action', 'Adventure', 'Drama', 'Fantasy', 
   'Romance', 'Animation', 'Family', 'Thriller', 'Mystery', 'Comedy', 'Horror'
 ];
 
-// ============================================================================
-// Global Variables
-// ============================================================================
 let activeCarouselSlides = [];
 let currentCarouselSlideIndex = 0;
 let carouselRotationIntervalId = null;
 
-// ============================================================================
-// Page Controller Object
-// ============================================================================
 export const homeView = {
   templateUrl: 'pages/home.html',
 
@@ -422,12 +410,12 @@ function handleFavoritesFilterToggle(buttonElement) {
     buttonElement.classList.add('active-fav-filter');
     heartSvg.setAttribute('fill', 'var(--accent-primary)');
     textSpan.textContent = 'Show All';
-    window.location.hash = '#/?favorites=true';
+    history.replaceState(null, '', '#/?favorites=true');
   } else {
     buttonElement.classList.remove('active-fav-filter');
     heartSvg.setAttribute('fill', 'none');
     textSpan.textContent = 'Favorites Only';
-    window.location.hash = '#/';
+    history.replaceState(null, '', '#/');
   }
   
   homeView.filterAndRenderGrid();
@@ -689,8 +677,7 @@ function resetAllFilters() {
   });
 
   if (window.location.hash.includes('favorites=true')) {
-    window.location.hash = '#/';
-  } else {
-    homeView.filterAndRenderGrid();
+    history.replaceState(null, '', '#/');
   }
+  homeView.filterAndRenderGrid();
 }

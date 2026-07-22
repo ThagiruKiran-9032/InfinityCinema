@@ -1,6 +1,3 @@
-/**
- * Toast Notification system
- */
 class ToastManager {
   constructor() {
     this.container = null;
@@ -12,7 +9,6 @@ class ToastManager {
       this.container = document.getElementById('toast-container');
       return;
     }
-    
     this.container = document.createElement('div');
     this.container.id = 'toast-container';
     this.container.className = 'toast-container';
@@ -20,12 +16,11 @@ class ToastManager {
   }
 
   show(message, type = 'info', duration = 3500) {
-    this.init(); // Ensure container exists
+    this.init();
     
     const toast = document.createElement('div');
     toast.className = `toast toast-${type} glass-panel`;
     
-    // Choose icon based on toast type
     let iconSvg = '';
     if (type === 'success') {
       iconSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
@@ -47,17 +42,14 @@ class ToastManager {
 
     this.container.appendChild(toast);
     
-    // Trigger transition Reflow
     setTimeout(() => {
       toast.classList.add('show');
     }, 10);
 
-    // Setup auto close
     const autoCloseTimeout = setTimeout(() => {
       this.close(toast);
     }, duration);
 
-    // Setup manual close click
     toast.querySelector('.toast-close').addEventListener('click', () => {
       clearTimeout(autoCloseTimeout);
       this.close(toast);
@@ -66,7 +58,6 @@ class ToastManager {
 
   close(toast) {
     toast.classList.remove('show');
-    // Wait for exit transition (300ms)
     setTimeout(() => {
       toast.remove();
     }, 300);
