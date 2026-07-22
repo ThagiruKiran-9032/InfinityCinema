@@ -1,15 +1,6 @@
 import { state } from '../state.js';
 
-// ============================================================================
-// Render Functions
-// ============================================================================
-
-/**
- * Generates the HTML layout for a "Now Showing" movie card.
- * Called when building the main movie grid.
- * @param {object} movie - Movie data object containing details
- * @returns {string} Movie card HTML string
- */
+// Render "Now Showing" grid movie card
 export function renderNowShowingCard(movie) {
   const isFavoriteStatus = state.isFavorite(movie.id);
   const genrePills = movie.genre.slice(0, 3).map(genreName => `<span class="tag">${genreName}</span>`).join('');
@@ -18,8 +9,6 @@ export function renderNowShowingCard(movie) {
     <div class="movie-card" data-id="${movie.id}" style="cursor: pointer;">
       <div class="movie-card-poster">
         <img src="${movie.poster}" alt="${movie.title} Poster" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        
-        <!-- Poster Fallback layout -->
         <div class="poster-fallback hidden flex-col align-center justify-center text-center">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
@@ -29,8 +18,6 @@ export function renderNowShowingCard(movie) {
           </svg>
           <span class="fallback-title">${movie.title}</span>
         </div>
-
-        <!-- Favorite heart icon button -->
         <button class="fav-btn ${isFavoriteStatus ? 'active' : ''}" data-id="${movie.id}" aria-label="Toggle favorite">
           <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -57,12 +44,7 @@ export function renderNowShowingCard(movie) {
   `;
 }
 
-/**
- * Generates the HTML layout for an "Upcoming Releases" movie card.
- * Called when building the upcoming releases row.
- * @param {object} movie - Movie data object containing details
- * @returns {string} Upcoming card HTML string
- */
+// Render "Upcoming Releases" grid card
 export function renderUpcomingCard(movie) {
   const isFavoriteStatus = state.isFavorite(movie.id);
   const releaseDateObj = new Date(movie.releaseDate);
@@ -73,8 +55,6 @@ export function renderUpcomingCard(movie) {
     <div class="movie-card upcoming-card" data-id="${movie.id}" style="cursor: pointer;">
       <div class="movie-card-poster">
         <img src="${movie.poster}" alt="${movie.title} Poster" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        
-        <!-- Poster Fallback layout -->
         <div class="poster-fallback hidden flex-col align-center justify-center text-center">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
@@ -83,14 +63,10 @@ export function renderUpcomingCard(movie) {
           </svg>
           <span class="fallback-title">${movie.title}</span>
         </div>
-
-        <!-- Upcoming Release Date Ribbon -->
         <div class="upcoming-badge">
           <span class="upcoming-date">${releaseDayLabel}</span>
           <span class="upcoming-year">${releaseYearLabel}</span>
         </div>
-
-        <!-- Favorite heart icon button -->
         <button class="fav-btn ${isFavoriteStatus ? 'active' : ''}" data-id="${movie.id}" aria-label="Toggle favorite">
           <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
@@ -110,12 +86,7 @@ export function renderUpcomingCard(movie) {
   `;
 }
 
-/**
- * Generates the HTML layout for a "Current Blockbuster" slider card.
- * Called when building the scroll snap slider items.
- * @param {object} movie - Movie data object containing details
- * @returns {string} Slider card HTML string
- */
+// Render "Current Blockbuster" slider card
 export function renderSliderCard(movie) {
   const isFavoriteStatus = state.isFavorite(movie.id);
 
@@ -123,8 +94,6 @@ export function renderSliderCard(movie) {
     <div class="slider-card" data-id="${movie.id}">
       <div class="slider-card-poster">
         <img src="${movie.poster}" alt="${movie.title} Poster" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        
-        <!-- Poster Fallback layout -->
         <div class="poster-fallback hidden flex-col align-center justify-center text-center" style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%);">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="1.5">
             <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
@@ -133,8 +102,6 @@ export function renderSliderCard(movie) {
           </svg>
           <span style="font-size: 0.8rem; font-weight: 600; margin-top: 8px; padding: 0 10px;">${movie.title}</span>
         </div>
-
-        <!-- Favorite heart icon button -->
         <button class="fav-btn ${isFavoriteStatus ? 'active' : ''}" data-id="${movie.id}" aria-label="Toggle favorite">
           <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>

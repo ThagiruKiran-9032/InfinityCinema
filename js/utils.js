@@ -1,12 +1,4 @@
-// ============================================================================
-// Helper Functions (General Utilities)
-// ============================================================================
-
-/**
- * Formats a numeric value into Indian Rupees (INR) currency format (e.g. ₹450.00).
- * @param {number} amount - The numeric price amount
- * @returns {string} Clean formatted rupee string
- */
+// Format numeric value into Indian Rupees (INR) currency format (e.g. ₹450.00)
 export function formatCurrency(amount) {
   return new Intl.NumberFormat('en-IN', {
     style: 'currency',
@@ -14,12 +6,7 @@ export function formatCurrency(amount) {
   }).format(amount);
 }
 
-/**
- * Formats an ISO date string or Date object into a readable text format.
- * @param {string|Date} date - The date to parse
- * @param {object} options - Optional overrides for Intl.DateTimeFormat
- * @returns {string} User-friendly date string (e.g. "Tue, Jul 21, 2026")
- */
+// Format date into readable string format
 export function formatDate(date, options = {}) {
   const dateObject = new Date(date);
   const defaultOptions = { 
@@ -32,12 +19,7 @@ export function formatDate(date, options = {}) {
   return dateObject.toLocaleDateString('en-US', defaultOptions);
 }
 
-/**
- * Generates a unique alphanumeric reference ID (e.g. TX-ABC12345).
- * Used for billing tickets and transactions.
- * @param {string} prefix - Custom prefix string (defaults to 'TX')
- * @returns {string} Random uppercase alphanumeric ID
- */
+// Generate unique reference ID (e.g. TX-ABC12345)
 export function generateId(prefix = 'TX') {
   const characterList = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let randomReference = '';
@@ -48,34 +30,21 @@ export function generateId(prefix = 'TX') {
   return `${prefix}-${randomReference}`;
 }
 
-/**
- * Standard debounce wrapper that delays execution of an event listener function.
- * Used to avoid redundant API loads during search field typing.
- * @param {Function} callbackFunction - The function to run
- * @param {number} delayMilliseconds - The throttle timeout period
- * @returns {Function} Debounced function closure
- */
+// Debounce wrapper to delay execution of search/filter inputs
 export function debounce(callbackFunction, delayMilliseconds) {
   let timerId = null;
   return function (...argumentList) {
-    if (timerId) {
-      clearTimeout(timerId);
-    }
+    if (timerId) clearTimeout(timerId);
     timerId = setTimeout(() => {
       callbackFunction.apply(this, argumentList);
     }, delayMilliseconds);
   };
 }
 
-/**
- * Cross-fades the global ambient blurred backdrop with a new background cover.
- * @param {string} imageUrl - The target backdrop path/link
- */
+// Cross-fade global ambient blurred background with poster image
 export function updateAmbientBackground(imageUrl) {
   const backgroundElement = document.getElementById('cinematic-bg');
-  if (!backgroundElement) {
-    return;
-  }
+  if (!backgroundElement) return;
   
   if (imageUrl) {
     backgroundElement.style.backgroundImage = `url('${imageUrl}')`;
@@ -86,14 +55,10 @@ export function updateAmbientBackground(imageUrl) {
   }
 }
 
-/**
- * Generates an array of Date objects starting from today for show selection.
- * @param {number} daysCount - Total days to include (defaults to 5)
- * @returns {Array<object>} Array of date objects containing labels and query strings
- */
+// Generate upcoming showtime dates starting from system date anchor
 export function getShowtimeDates(daysCount = 5) {
   const datesArray = [];
-  const systemDate = new Date('2026-07-21'); // Simulated system date anchor
+  const systemDate = new Date('2026-07-21');
 
   for (let dayOffset = 0; dayOffset < daysCount; dayOffset++) {
     const targetDate = new Date(systemDate);
@@ -102,7 +67,6 @@ export function getShowtimeDates(daysCount = 5) {
     const yearString = targetDate.getFullYear();
     const monthNumber = targetDate.getMonth() + 1;
     const paddedMonth = monthNumber < 10 ? `0${monthNumber}` : monthNumber;
-    
     const dayNumber = targetDate.getDate();
     const paddedDay = dayNumber < 10 ? `0${dayNumber}` : dayNumber;
     
@@ -112,13 +76,11 @@ export function getShowtimeDates(daysCount = 5) {
     const monthLabel = targetDate.toLocaleDateString('en-US', { month: 'short' });
 
     datesArray.push({
-      dateStr: dateStr, // "2026-07-21"
-      dayName: dayLabel, // "Tue"
-      dayNum: numericDay, // "21"
-      weekday: dayLabel,  // "Tue" (compatible duplicate)
-      day: numericDay,    // "21" (compatible duplicate)
-      monthName: monthLabel, // "Jul"
-      fullDateStr: `${dayLabel}, ${numericDay} ${monthLabel}` // "Tue, 21 Jul"
+      dateStr,
+      dayName: dayLabel,
+      dayNum: numericDay,
+      monthName: monthLabel,
+      fullDateStr: `${dayLabel}, ${numericDay} ${monthLabel}`
     });
   }
 

@@ -1,16 +1,6 @@
-// ============================================================================
-// Render Functions
-// ============================================================================
-
 export const Footer = {
-  /**
-   * Generates the HTML layout for the static page footer.
-   * Called by the application entry point during footer mount.
-   * @returns {string} Footer HTML string
-   */
   render() {
     const currentYear = new Date().getFullYear();
-    
     return `
       <footer class="footer">
         <div class="container footer-container">

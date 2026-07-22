@@ -1,9 +1,5 @@
 import { state } from '../state.js';
 
-// ============================================================================
-// Constants
-// ============================================================================
-// Styles specific to the Navbar component
 const NAVBAR_STYLES = `
   .fav-badge {
     position: absolute;
@@ -32,29 +28,14 @@ const NAVBAR_STYLES = `
   }
 `;
 
-// ============================================================================
-// Initialization & Style Injection
-// ============================================================================
 injectNavbarStyles();
 
-// ============================================================================
-// Render Functions
-// ============================================================================
-
 export const Navbar = {
-  /**
-   * Generates the HTML layout for the navigation bar.
-   * Called by the application entry point during frame render.
-   * @returns {string} Navigation bar HTML string
-   */
   render() {
     const totalFavoritesCount = state.favorites.size;
-    
-    // Set up badge element based on active favorites count
-    let badgeHtml = `<span class="fav-badge hidden" id="fav-badge">0</span>`;
-    if (totalFavoritesCount > 0) {
-      badgeHtml = `<span class="fav-badge" id="fav-badge">${totalFavoritesCount}</span>`;
-    }
+    const badgeHtml = totalFavoritesCount > 0 
+      ? `<span class="fav-badge" id="fav-badge">${totalFavoritesCount}</span>`
+      : `<span class="fav-badge hidden" id="fav-badge">0</span>`;
 
     return `
       <nav class="navbar">
@@ -91,39 +72,20 @@ export const Navbar = {
     `;
   },
 
-  /**
-   * Binds navbar event listeners.
-   * Called once after injecting the navbar element into the layout.
-   */
   mount() {
-    // Listen for favorite list modifications and refresh the count badge dynamically
     window.addEventListener('favorites-updated', updateFavoritesBadge);
   }
 };
 
-// ============================================================================
-// Helper Functions
-// ============================================================================
-
-/**
- * Injects component specific styles into the document head.
- * Called immediately on module load.
- */
 function injectNavbarStyles() {
   const styleTag = document.createElement('style');
   styleTag.textContent = NAVBAR_STYLES;
   document.head.appendChild(styleTag);
 }
 
-/**
- * Updates the navbar favorite count badge label and visibility status.
- * Triggered on custom "favorites-updated" events.
- */
 function updateFavoritesBadge() {
   const badgeElement = document.getElementById('fav-badge');
-  if (!badgeElement) {
-    return;
-  }
+  if (!badgeElement) return;
   
   const currentFavoritesCount = state.favorites.size;
   badgeElement.textContent = currentFavoritesCount;
